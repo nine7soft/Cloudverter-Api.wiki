@@ -1,4 +1,3 @@
-# Introduction
 Nous souhaitons réaliser une API capable de recevoir des fichiers et de les convertir, optimiser, transformer dans un autre format. 
 
 # Description du besoin 
