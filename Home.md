@@ -8,19 +8,16 @@ Dans une phase 1, l’API devra:
 * L’utilisateur devra pouvoir lister les types de conversion possible d’un format A vers un format B.
 * L’utilisateur devra pouvoir passer des options à la conversion afin d’alterer le fichier selon sont besoin. Exemple: Dans le cas d’une image, convertir de bmp vers jpeg et diminuer la résolution du document.
 * L’API doit pouvoir supporter comme source de données:
-* * Le desktop ou mobile de l’utilisateurs
-* * Des url
-* * Des stockage Azure ou AWS
+    * Le desktop ou mobile de l’utilisateurs
+    * Des url
+    * Des stockage Azure ou AWS
 * Pour un utilisateur anonyme, l’API doit limiter la taille du téléchargement à 25MB et le nombre de conversion à 5 par jour
 
 Dans une phase 2, l’API devra:
 
 * Permettre à l’utilisateur de créer un compte
-
 * Permettre à l’utilisateur d’importer sa propre solution de stockage (Exemple copier vers du Amazon S3)
-
 * Un utilisateur avec un compte pourra avoir accès à son fichier pendant 24h
-
 * Upload en batch
 
 # Description du besoin technique de l’API
@@ -28,74 +25,57 @@ Dans une phase 2, l’API devra:
 * L’API doit supporter des clients REST et GraphQL
 * L’API doit être documenter
 * L’API doit être scalable
+* Pour des raisons de performance et de coût, la solution devra être designer de tel sorte que:
+    * Les tâches de conversion soit asynchrone et utiliser des service serverless
+    * Un nombre maximum de tâche concurrent doit être défini afin de controler les processus qui s’execute
+    * Les tiers de storage rapide ne sont utilisé que pendant la durée de la conversion
+    * Les fichiers seront convervé dans un tier de stockage cold après leur conversion
+    * Les fichiers doivent être purgé du stockage après 30 minutes
+    * Les entrées de la base de données reliés au fichier 30 minutes ou 24h?!
 
-Pour des raisons de performance et de coût, la solution devra être designer de tel sorte que:
+# Contraintes de developpement
 
-Les tâches de conversion soit asynchrone et utiliser des service serverless
+* Langage .NET 6
+* Entity Framework 6
+* Utiliser des standard de developpement de l’industrie 
+* Le code doit être testé
+* L’infrastructure doit être deployé avec Terraform
+* Le code doit être deployé par Azure Pipelines connecté à Github
+* Préparer un diagramme de séquence haut niveau pour les différents flux de travail
+# Fonctionnalités
+## Utilisateur
 
-Un nombre maximum de tâche concurrent doit être défini afin de controler les processus qui s’execute
+* Gestion des utilisateurs anonymes - P1
+* Authentification par réseau sociaux (Facebook, Google, Microsoft, Github) - P2
 
-Les tiers de storage rapide ne sont utilisé que pendant la durée de la conversion
+## Conversion de fichiers
+* Archives
 
-Les fichiers seront convervé dans un tier de stockage cold après leur conversion
+* Audio
+    * WAV to MP3
 
-Les fichiers doivent être purgé du stockage après 30 minutes
+* Video
 
-Les entrées de la base de données reliés au fichier 30 minutes ou 24h?!
+* Image
 
-Contraintes de developpement
-Langage .NET 6
+* Document
 
-Entity Framework 6
+* Présentation
 
-Utiliser des standard de developpement de l’industrie 
+## Optimisation de fichiers
 
-Le code doit être testé
+* Image 
+    * Web optimization
 
-L’infrastructure doit être deployé avec Terraform
+* Video
+    * Mobile optimization
+## Création d’archives
+* Zip
+* Tar
 
-Le code doit être deployé par Azure Pipelines connecté à Github
+## Fusionner des fichiers
+* PDF
 
-Préparer un diagramme de séquence haut niveau pour les différents flux de travail
+# Architecture au niveau
 
-Fonctionnalités
-Utilisateur
-Gestion des utilisateurs anonymes - P1
-
-Authentification par réseau sociaux (Facebook, Google, Microsoft, Github) - P2
-
-Conversion de fichiers
-Archives
-
- 
-
-Audio
-
-WAV to MP3
-
-Video
-
-Image
-
-Document
-
-Présentation
-
-Optimisation de fichiers
-Image 
-
-Web optimization
-
-Video
-
-Mobile optimization
-
-Création d’archives
-Zip
-
-Tar
-
-…
-
-Fusionner des fichiers
-PDF
+(images/Architecture-Haut-Niveau-Cloudverter.png)
