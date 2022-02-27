@@ -1,7 +1,7 @@
 # Introduction
 Nous souhaitons réaliser une API capable de recevoir des fichiers et de les convertir, optimiser, transformer dans un autre format. 
 
-# Description du besoin# 
+# Description du besoin 
 Dans une phase 1, l’API devra:
 
 * L’api doit p ouvoir fonctionner sans authentification, cependant il faudrait quand meme implémenter une gestion d’utilisateur anonyme
@@ -78,4 +78,4 @@ Dans une phase 2, l’API devra:
 
 # Architecture au niveau
 
-(images/Architecture-Haut-Niveau-Cloudverter.png)
+ ![Schéma architecture Azure](images/Architecture-Haut-Niveau-Cloudverter.png)
