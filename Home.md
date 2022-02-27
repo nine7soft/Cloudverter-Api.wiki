@@ -76,6 +76,6 @@ Dans une phase 2, l’API devra:
 ## Fusionner des fichiers
 * PDF
 
-# Architecture au niveau
+# Architecture Azure
 
  ![Schéma architecture Azure](images/Architecture-Haut-Niveau-Cloudverter.png)
