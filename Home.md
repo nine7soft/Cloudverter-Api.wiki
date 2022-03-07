@@ -7,7 +7,7 @@ Dans une phase 1, l’API devra:
 * L’utilisateur devra pouvoir lister les types de conversion possible d’un format A vers un format B.
 * L’utilisateur devra pouvoir passer des options à la conversion afin d’alterer le fichier selon sont besoin. Exemple: Dans le cas d’une image, convertir de bmp vers jpeg et diminuer la résolution du document.
 * Le fichier fournit à l'API peut être un binaire ou un url 
-* Pour un utilisateur anonyme, l’API doit limiter la taille du téléchargement à 25MB et le nombre de conversion à 5 par jour
+* Pour un utilisateur anonyme, l’API doit limiter la taille du téléchargement à 25MB et le nombre de conversion à 5 document par jour
 
 Dans une phase 2, l’API devra:
 
