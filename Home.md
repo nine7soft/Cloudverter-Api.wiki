@@ -6,10 +6,7 @@ Dans une phase 1, l’API devra:
 * L’api doit p ouvoir fonctionner sans authentification, cependant il faudrait quand meme implémenter une gestion d’utilisateur anonyme
 * L’utilisateur devra pouvoir lister les types de conversion possible d’un format A vers un format B.
 * L’utilisateur devra pouvoir passer des options à la conversion afin d’alterer le fichier selon sont besoin. Exemple: Dans le cas d’une image, convertir de bmp vers jpeg et diminuer la résolution du document.
-* L’API doit pouvoir supporter comme source de données:
-    * Le desktop ou mobile de l’utilisateurs
-    * Des url
-    * Des stockage Azure ou AWS
+* Le fichier fournit à l'API peut être un binaire ou un url 
 * Pour un utilisateur anonyme, l’API doit limiter la taille du téléchargement à 25MB et le nombre de conversion à 5 par jour
 
 Dans une phase 2, l’API devra:
