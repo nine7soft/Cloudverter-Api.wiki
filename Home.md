@@ -11,7 +11,7 @@ Dans une phase 1, l’API devra:
 
 Dans une phase 2, l’API devra:
 
-* Permettre à l’utilisateur de créer un compte
+* Permettre à l’utilisateur de créer un compte local et aussi utiliser les réseaux sociaux pour s'authentifier
 * Permettre à l’utilisateur de founir sa propre solution de stockage (Exemple copier vers du Amazon S3)
 * Un utilisateur avec un compte pourra avoir accès à son fichier pendant 24h
 * Upload en batch
